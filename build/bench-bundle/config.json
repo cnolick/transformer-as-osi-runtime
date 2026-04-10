@@ -1,0 +1,1 @@
+{"ociVersion": "1.0.2", "process": {"env": ["TRANSFORMER_ADDR=127.0.0.1:18080"]}, "root": {"path": "rootfs"}}

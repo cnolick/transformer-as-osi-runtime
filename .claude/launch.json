@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "transformer-runtime",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["test.sh", "direct"],
+      "port": 8080
+    }
+  ]
+}

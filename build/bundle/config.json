@@ -1,0 +1,19 @@
+{
+  "ociVersion": "1.0.2",
+  "process": {
+    "terminal": false,
+    "user": { "uid": 0, "gid": 0 },
+    "args": ["/model.safetensors"],
+    "env": [
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "TRANSFORMER_ADDR=:8080"
+    ],
+    "cwd": "/"
+  },
+  "root": { "path": "rootfs", "readonly": true },
+  "hostname": "transformer",
+  "mounts": [],
+  "annotations": {
+    "io.transformer.runtime": "forward-pass"
+  }
+}

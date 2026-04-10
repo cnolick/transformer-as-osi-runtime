@@ -1,0 +1,19 @@
+# Static Linux binary builder for the transformer OCI runtime shim.
+#
+# Usage:
+#   docker build -f Dockerfile.build -t transformer-runtime-builder .
+#   docker run --rm -v $(pwd):/out transformer-runtime-builder \
+#     cp /build/transformer-runtime /out/transformer-runtime
+#
+# Or just:
+#   docker build -f Dockerfile.build --target export --output type=local,dest=. .
+
+FROM golang:1.22-alpine AS build
+WORKDIR /build
+COPY transformer_runtime/ ./
+ENV CGO_ENABLED=0 GOOS=linux
+RUN go build -trimpath -ldflags="-s -w" -o transformer-runtime .
+
+# Smaller image that just carries the binary.
+FROM scratch AS export
+COPY --from=build /build/transformer-runtime /transformer-runtime
