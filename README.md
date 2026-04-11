@@ -1,5 +1,9 @@
 # Transformer as OCI Runtime — PoC
 
+## What is this?
+Yes.
+
+
 A minimal proof-of-concept where a **transformer model replaces `runc` as a
 Docker-compatible execution runtime**. There is no Linux process, no `exec`,
 no cgroups — each HTTP response is produced by running a single forward pass
